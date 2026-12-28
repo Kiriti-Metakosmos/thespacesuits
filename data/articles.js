@@ -1,6 +1,30 @@
 'use strict';
 module.exports = [
   {
+    slug: 'how-much-does-a-spacesuit-cost',
+    title: 'How Much Does a Spacesuit Cost?',
+    dek: 'What NASA has spent developing, sustaining and now renting spacesuits, from the OIG audit record: $200 million in R&D and up to $3.1 billion in contracts.',
+    publishDate: '2026-12-28',
+    lastModified: '2026-12-28',
+    author: 'Metakosmos Group',
+    relatedSuits: ['enhanced-emu', 'xemu', 'axemu', 'orion-ocss'],
+    relatedFailures: ['FAIL-007'],
+    body: `
+<p class="edit-body">There is no price tag on a spacesuit, because nobody buys one off the shelf. What the public record does show is what governments have spent developing, sustaining and now renting them — and those numbers explain why suits are among the most expensive single pieces of human-rated hardware ever made.</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">Development: hundreds of millions before a suit flies</h2>
+<p class="edit-body">NASA's own auditor, the Office of Inspector General (OIG), reported in 2017 that the agency had spent nearly $200 million on next-generation spacesuit technologies and was still years away from a flight-ready suit able to replace the <a href="/suits/enhanced-emu" style="color:var(--cyan);text-decoration:none">EMU</a>. A further OIG audit in 2021 reviewed the <a href="/suits/xemu" style="color:var(--cyan);text-decoration:none">xEMU</a> project that followed — NASA's in-house attempt at an Artemis suit.</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">Today: up to $3.1 billion in service contracts</h2>
+<p class="edit-body">In 2022 NASA changed approach. It awarded Exploration Extravehicular Activity Services (xEVAS) contracts to Axiom Space and Collins Aerospace, worth up to $3.1 billion. Under these contracts NASA does not own the suits: after a demonstration, it buys spacewalking services — in effect renting the suits from the companies. Collins withdrew from its task orders in 2024 after NASA had spent $37 million on its work, leaving Axiom's <a href="/suits/axemu" style="color:var(--cyan);text-decoration:none">AxEMU</a> as the agency's route to both lunar and station suits.</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">Sustainment: the cost of keeping old suits flying</h2>
+<p class="edit-body">The EMUs still used on the ISS were designed in the 1970s and have far exceeded their intended 15-year design life. The OIG has documented helmet water accumulation that twice suspended ISS spacewalks — including the <a href="/failures" style="color:var(--cyan);text-decoration:none">EVA-23 incident</a> — alongside rising maintenance costs and schedule delays from the sole support contractor.</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">Why suits cost so much</h2>
+<p class="edit-body">A suit is a one-person spacecraft built in tiny numbers. Every unit is human-rated, tested to failure-intolerant standards and maintained as part of a fleet, and the development cost is spread across only a handful of flight articles. Launch-and-entry suits such as the <a href="/suits/spacex-iva" style="color:var(--cyan);text-decoration:none">SpaceX IVA suit</a> and NASA's <a href="/suits/orion-ocss" style="color:var(--cyan);text-decoration:none">Orion Crew Survival System</a> are simpler than EVA suits because the vehicle supplies their life support; EVA suits carry their own.</p>
+<p class="edit-body">Commonly repeated single-suit prices — such as "$12 million per suit" — do not trace back to a published primary source, so this archive does not use them.</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">Sources</h2>
+<p class="edit-body"><a href="https://oig.nasa.gov/docs/IG-17-018.pdf" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">NASA OIG — NASA’s Management and Development of Spacesuits (IG-17-018, 2017)</a><br><a href="https://oig.nasa.gov/docs/IG-21-025.pdf" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">NASA OIG — NASA’s Development of Next-Generation Spacesuits (IG-21-025, 2021)</a><br><a href="https://oig.nasa.gov/news/spacesuit-development-delays-could-impact-artemis-timeline-and-iss-operations/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">NASA OIG — Spacesuit Development Delays Could Impact Artemis Timeline and ISS Operations</a><br><a href="https://oig.nasa.gov/news/managing-the-growing-safety-risks-of-nasas-50-year-old-spacesuit-design/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">NASA OIG — Managing the Growing Safety Risks of NASA’s 50-Year-Old Spacesuit Design</a></p>
+`
+  },
+  {
     slug: 'glove-failures',
     title: 'Why Gloves Kept Failing Every Mission',
     dek: 'Seventy years and three space programs. The same subsystem remained the single most persistent mission limiter: the glove.',

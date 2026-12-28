@@ -20,4 +20,5 @@ module.exports = [
   { url: '/prototypes',            out: 'prototypes/index.html' },
   { url: '/articles',              out: 'articles/index.html' },
   { url: '/articles/glove-failures', out: 'articles/glove-failures/index.html' },
+  { url: '/articles/how-much-does-a-spacesuit-cost', out: 'articles/how-much-does-a-spacesuit-cost/index.html' },
 ];

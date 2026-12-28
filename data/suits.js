@@ -1448,5 +1448,122 @@ module.exports = [
     "subsystemTags": [
       "life-support"
     ]
+  },
+  {
+    "id": "orlan-mks",
+    "variantId": "VAR-022",
+    "name": "Orlan-MKS",
+    "program": "ISS Russian Segment",
+    "nation": "soviet",
+    "agency": "Roscosmos",
+    "manufacturer": "NPP Zvezda",
+    "category": "EVA",
+    "era": "2017–present",
+    "firstUse": 2017,
+    "lastUse": null,
+    "sortYear": 2017,
+    "status": "Active fleet",
+    "pressurePsi": null,
+    "pressureKpa": null,
+    "pressureHpa": null,
+    "massLb": null,
+    "systemMassLb": null,
+    "lssPrimary": "Self-contained backpack life support; lithium hydroxide CO₂ scrubbing",
+    "lssBackup": null,
+    "evaDurationHr": null,
+    "missionUse": "Russian-segment spacewalks on the ISS. First used by Fyodor Yurchikhin on 17 August 2017 (suit No. 4); suit No. 6 delivered on Progress MS-30 in March 2025",
+    "entryDonning": "Rear-entry, self-donning without help from another crew member; adjustable for cosmonauts from 165 to 190 cm tall",
+    "keySubsystem": "Automatic thermal control system and suit management computer that take over cooling and suit-management adjustments previously made manually by the cosmonaut; polyurethane pressure shell replacing rubber, allowing the backup bladder layer to be dropped",
+    "limitations": "The first Orlan-MKS suit was lost in the Progress MS-04 launch failure, delaying service entry; detailed pressure and mass figures have not been published",
+    "programLesson": "Automating thermal control inside the suit removes a workload the crew used to manage by hand during every EVA",
+    "futureRelevance": "The first operational EVA suit with closed-loop automatic thermal control — the direction every next-generation suit is taking for crew-state-aware life support",
+    "color": "cyan",
+    "slug": "orlan-mks",
+    "meta": {
+      "title": "Orlan-MKS EVA Spacesuit — Automated ISS Suit | The Spacesuits",
+      "description": "Orlan-MKS, Russia's current ISS EVA suit since 2017: automatic thermal control, a suit management computer and a polyurethane shell. Engineering record."
+    },
+    "subsystemTags": [
+      "life-support",
+      "thermal",
+      "torso-entry"
+    ]
+  },
+  {
+    "id": "spacex-eva",
+    "variantId": "VAR-023",
+    "name": "SpaceX EVA Suit",
+    "program": "Polaris Dawn / Crew Dragon",
+    "nation": "us",
+    "agency": "SpaceX",
+    "manufacturer": "SpaceX (in-house)",
+    "category": "EVA",
+    "era": "2024–present",
+    "firstUse": 2024,
+    "lastUse": null,
+    "sortYear": 2024,
+    "status": "Flight-proven (1 mission)",
+    "pressurePsi": null,
+    "pressureKpa": null,
+    "pressureHpa": null,
+    "massLb": null,
+    "systemMassLb": null,
+    "lssPrimary": "Vehicle-supplied by umbilical from Crew Dragon",
+    "lssBackup": null,
+    "evaDurationHr": null,
+    "missionUse": "Polaris Dawn, September 2024: worn for launch, landing and the first commercial spacewalk on 12 September 2024, with the whole Dragon cabin depressurised and all four crew exposed to vacuum",
+    "entryDonning": "Evolved from the SpaceX IVA suit; one suit serves for launch, entry and EVA instead of separate IVA and EVA suits",
+    "keySubsystem": "Helmet visor with heads-up display; suit-level adaptation of the IVA design for vacuum exposure",
+    "limitations": "Umbilical-dependent with no portable life support system; flight experience limited to a short hatch-standing EVA",
+    "programLesson": "A single launch-and-EVA suit removes a whole suit class from the mission, provided the vehicle can supply life support to every crew member at once",
+    "futureRelevance": "SpaceX presents the suit as the first step toward EVA suits produced at scale for Moon and Mars missions",
+    "color": "cyan",
+    "slug": "spacex-eva",
+    "meta": {
+      "title": "SpaceX EVA Suit — Polaris Dawn First Commercial Spacewalk | The Spacesuits",
+      "description": "The SpaceX EVA suit worn on Polaris Dawn for the first commercial spacewalk in September 2024. Evolved from the Dragon IVA suit. Engineering record."
+    },
+    "subsystemTags": [
+      "helmet",
+      "life-support"
+    ]
+  },
+  {
+    "id": "orion-ocss",
+    "variantId": "VAR-024",
+    "name": "Orion Crew Survival System (OCSS)",
+    "program": "Artemis / Orion",
+    "nation": "us",
+    "agency": "NASA",
+    "manufacturer": "David Clark Company",
+    "category": "IVA",
+    "era": "2026–present",
+    "firstUse": 2026,
+    "lastUse": null,
+    "sortYear": 2026,
+    "status": "Active fleet",
+    "pressurePsi": null,
+    "pressureKpa": null,
+    "pressureHpa": null,
+    "massLb": null,
+    "systemMassLb": null,
+    "lssPrimary": "Vehicle-supplied by Orion",
+    "lssBackup": null,
+    "evaDurationHr": null,
+    "missionUse": "Launch, entry and cabin-depressurisation survival for Artemis crews; worn by the Artemis II crew around the Moon in April 2026",
+    "entryDonning": "Custom-fitted to each astronaut rather than standard sizes; re-engineered zipper for faster donning",
+    "keySubsystem": "Pressure garment with a restraint layer to control shape and ease movement; fire-resistant orange outer layer for visibility during ocean recovery; able to sustain the crew for up to six days if Orion loses cabin pressure",
+    "limitations": "Not EVA-rated; depends on Orion for life support",
+    "programLesson": "For deep-space flight the launch suit doubles as a lifeboat: it must keep the crew alive long enough to get home, not just through ascent and entry",
+    "futureRelevance": "The baseline launch-and-entry suit for every crewed Artemis flight",
+    "color": "gold",
+    "slug": "orion-ocss",
+    "meta": {
+      "title": "Orion Crew Survival System (OCSS) — Artemis Launch Suit | The Spacesuits",
+      "description": "NASA's orange Orion Crew Survival System suit by David Clark, worn on Artemis II. Can keep a crew alive for six days if Orion loses pressure."
+    },
+    "subsystemTags": [
+      "life-support"
+    ]
   }
 ];
