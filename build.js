@@ -20,6 +20,7 @@ const ROUTES = [
   ...STATIC_ROUTES,
   { url: '/sitemap.xml', out: 'sitemap.xml' },
   { url: '/robots.txt',  out: 'robots.txt' },
+  { url: '/llms.txt',    out: 'llms.txt' },
   { url: '/404',         out: '404/index.html' },
   ...suits.map(s => ({ url: `/suits/${s.slug}`, out: `suits/${s.slug}/index.html` })),
 ];

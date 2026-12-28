@@ -568,6 +568,75 @@ app.get('/robots.txt', (req, res) => {
   res.send(`User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml`);
 });
 
+// llms.txt — generated from data so counts and entries never go stale
+app.get('/llms.txt', (req, res) => {
+  const nationName = { us: 'US', soviet: 'Soviet / Russian', china: 'China', esa: 'Europe' };
+  const line = (url, title, desc) => `- [${title}](${siteUrl}${url})${desc ? ': ' + desc : ''}`;
+  const suitLines = [...suits]
+    .sort((a, b) => (a.sortYear || 0) - (b.sortYear || 0))
+    .map(s => line(`/suits/${s.slug}`, s.name, `${nationName[s.nation] || s.nation} ${s.category}${s.firstUse ? ', ' + s.firstUse : ''}. ${s.meta.description}`));
+  const body = [
+    '# The Spacesuits — Engineering Archive',
+    '',
+    `> Structured engineering archive covering US, Soviet, Russian, Chinese and European spacesuit programs. ${suits.length} variants, ${failures.length} failure cases, ${articles.length} engineering articles. Built by Metakosmos Group.`,
+    '',
+    'This archive is built from primary engineering documents — NASA technical reports, OIG audit findings, and the authoritative published references for Soviet programs. Content is structured and normalised against a consistent schema, not aggregated from secondary sources or AI-generated.',
+    '',
+    '## Archive Pages',
+    '',
+    line('/', 'Home', 'Overview and key metrics'),
+    line('/database', 'Suit Database', `Complete index of ${suits.length} documented spacesuit variants, filterable by nation, category and era`),
+    line('/database/eva', 'EVA Suits', 'Every spacewalk and surface suit in the archive'),
+    line('/database/iva', 'IVA Suits', 'Launch, entry and rescue suits'),
+    line('/prototypes', 'Prototype Suits', 'Pre-spaceflight research suits and experimental pressure garment programs'),
+    line('/failures', 'Failure Cases', `${failures.length} documented failures, near-misses and engineering lessons`),
+    line('/timeline', 'Development Timeline', 'Parallel chronology of spacesuit development'),
+    line('/subsystems', 'Subsystem Analysis', 'Gloves, helmets, life support, mobility joints, thermal, torso entry'),
+    line('/roadmap', 'Development Roadmap', 'Priority improvement areas synthesised from operational data'),
+    line('/market', 'Spacesuit Market', 'Programs, contractors and procurement'),
+    '',
+    '## Program Pages',
+    '',
+    line('/programs/us', 'US / NASA Program'),
+    line('/programs/soviet', 'Soviet / Russian Program'),
+    line('/programs/china', 'China / CMSA Program'),
+    line('/programs/esa', 'Europe / ESA Program'),
+    '',
+    '## Articles',
+    '',
+    ...articles.map(a => line(`/articles/${a.slug}`, a.title, a.dek)),
+    '',
+    '## Suit Entries',
+    '',
+    ...suitLines,
+    '',
+    '## Data Model',
+    '',
+    'Each suit variant is documented against a normalised schema covering: operating pressure (psi/kPa), system mass (lb/kg), life support architecture (vehicle-fed / umbilical / autonomous backpack), mission role (IVA / IEVA / EVA), entry and donning method, key subsystem signatures, associated failure modes, and first operational use year. Values not published in primary sources are marked TBD rather than estimated.',
+    '',
+    'Failure records include: severity rating (Critical / High / Medium), root cause analysis, corrective action taken, and forward engineering lesson.',
+    '',
+    '## Citation Conventions',
+    '',
+    `Cite individual pages by canonical URL, e.g. ${siteUrl}/suits/berkut for the BERKUT entry. This archive is not peer-reviewed. Always cite the primary source where available; treat archive data as a structured secondary reference.`,
+    '',
+    '## Primary Sources',
+    '',
+    '- Abramov, I.P. & Skoog, A.I. — Russian Spacesuits, Springer Praxis, 2003',
+    '- Thomas, K.S. & McMann, H.J. — U.S. Spacesuits, 2nd ed., Springer Praxis, 2012',
+    '- NASA Office of Inspector General — EVA Suit Reports 2017, 2021, 2025',
+    '- NASA Safety Message — EVA-23 Water Intrusion Investigation',
+    '- NASA Technical Reports Server — Apollo, Gemini, Shuttle program documentation',
+    '',
+    '## Contact',
+    '',
+    'Creator: Metakosmos Group — https://www.metakosmos.co',
+    'Enquiries: hello@thespacesuits.com',
+    ''
+  ].join('\n');
+  res.type('text/plain; charset=utf-8').send(body);
+});
+
 // Pre-rendered 404 page (200 so build.js can capture it; Azure serves with 404 via responseOverrides)
 app.get('/404', (req, res) => {
   res.render('pages/404', { title: '404 — Page Not Found | The Spacesuits', meta: defaultMeta });
