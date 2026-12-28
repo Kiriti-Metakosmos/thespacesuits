@@ -133,6 +133,7 @@ app.get('/', (req, res) => {
     sovietSuitCount: suits.filter(s => s.nation === 'soviet').length,
     chinaSuitCount: suits.filter(s => s.nation === 'china').length,
     esaSuitCount: suits.filter(s => s.nation === 'esa').length,
+    chinaEsaSuitCount: suits.filter(s => s.nation === 'china' || s.nation === 'esa').length,
     tickerGroups: ['us','soviet','china','esa'].map(n => ({
       label: { us: 'US', soviet: 'SOVIET/RU', china: 'CHINA', esa: 'EUROPE/ESA' }[n],
       names: suits.filter(s => !s.isPrototype && s.nation === n).map(s => s.name).join(' · ')
@@ -259,9 +260,10 @@ app.get('/suits/:slug', (req, res) => {
       pageTitle: suit.meta.title.replace(' | The Spacesuits', ''),
       pageDescription: suit.meta.description,
       canonical: `${siteUrl}/suits/${suit.slug}`,
-      ogImage: fs.existsSync(path.join(__dirname, 'public/images/suits', suit.slug + '.jpg'))
-        ? `${siteUrl}/images/suits/${suit.slug}.jpg`
-        : undefined
+      ogImage: fs.existsSync(path.join(__dirname, 'public/images/og/suits', suit.slug + '.jpg'))
+        ? `${siteUrl}/images/og/suits/${suit.slug}.jpg`
+        : undefined,
+      ogImageAlt: `${suit.name} spacesuit — ${suit.program}`
     },
     related,
     suitFailures,
@@ -272,9 +274,13 @@ app.get('/suits/:slug', (req, res) => {
         {
           '@type': 'TechArticle',
           '@id': `${siteUrl}/suits/${suit.slug}#article`,
-          headline: suit.meta.title,
+          headline: suit.meta.title.replace(' | The Spacesuits', ''),
           description: suit.meta.description,
           url: `${siteUrl}/suits/${suit.slug}`,
+          image: `${siteUrl}/images/og/suits/${suit.slug}.jpg`,
+          inLanguage: 'en',
+          isPartOf: { '@id': `${siteUrl}/#website` },
+          about: { '@type': 'Thing', name: suit.name },
           publisher: { '@id': `${siteUrl}/#organization` }
         },
         {
