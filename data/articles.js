@@ -39,6 +39,7 @@ module.exports = [
 <p class="edit-body">AxEMU and the xEMU before it both identified glove performance as a primary design driver. Neither programme has published a solution that differs fundamentally from the Phase VI approach. For the lunar south pole — which simultaneously presents cold-shadow temperatures below -170°C and direct sun temperatures above +120°C — the existing thermal range of any operational glove design is insufficient.</p>
 
 <p class="edit-body">Seventy years of documented failures, three sovereign programmes, twelve distinct glove development lines in the archive. The glove remains open.</p>
+<p class="edit-body">For how suit systems, gloves included, are tested before human trials, see <a href="https://www.metakosmos.co/blog/human-systems-test-rigs-how-advanced-suits-are-validated-before-field-deployment" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">How advanced suits are validated before field deployment</a> on Metakosmos.</p>
 `
   }
 ];

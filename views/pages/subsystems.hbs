@@ -10,6 +10,7 @@
       <div class="db-card-top"><span class="tag tag-{{color}}">{{label}}</span></div>
       <h3 class="db-card-name {{color}}">{{label}}</h3>
       <p class="db-lesson">{{description}}</p>
+      {{#if mkLink}}<p class="db-lesson" style="margin-top:.6rem">{{mkLink.lead}} <a href="{{mkLink.href}}" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">{{mkLink.label}} →</a></p>{{/if}}
       <div class="mono" style="font-size:.68rem;color:var(--paper3);margin-top:.9rem;line-height:1.6">
         <span style="color:var(--paper2)">{{count}} suits tagged —</span>
         {{#each examples}}<a href="/suits/{{slug}}" style="color:var(--cyan);text-decoration:none">{{name}}</a>{{#unless @last}}, {{/unless}}{{/each}}

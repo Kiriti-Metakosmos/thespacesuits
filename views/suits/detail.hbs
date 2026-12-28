@@ -82,6 +82,9 @@
         <div class="detail-block-label eyebrow">Future Relevance</div>
         <p>{{futureRelevance}}</p>
       </div>
+      {{#if mkLink}}
+      <p class="mk-link" style="font-size:.85rem;color:var(--paper2);margin:1.25rem 0 2rem">{{mkLink.lead}} <a href="{{mkLink.href}}" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">{{mkLink.label}} →</a></p>
+      {{/if}}
 
       {{#if suitFailures.length}}
       <div class="detail-block">

@@ -103,7 +103,8 @@ const SUB_DEFS = [
   { tag:'helmet',       label:'Helmets & Visors',         color:'cyan',
     description:'Visibility, thermal load, comms, dust contamination and maintainability. Helmet penetrations in dusty lunar environments proved consistently problematic across Apollo and concept studies.' },
   { tag:'life-support', label:'Life Support / LSS',        color:'red',
-    description:'Vehicle-fed IVA vs umbilical EVA vs autonomous backpack. EVA-23 water intrusion (2013) proved contamination sensitivity is life-critical. Water loop management now rated P1 priority.' },
+    description:'Vehicle-fed IVA vs umbilical EVA vs autonomous backpack. EVA-23 water intrusion (2013) proved contamination sensitivity is life-critical. Water loop management now rated P1 priority.',
+    mkLink: { lead: 'Further reading:', label: 'Suit telemetry systems: the data layer behind extreme-environment performance', href: 'https://www.metakosmos.co/blog/suit-telemetry-systems-the-data-layer-behind-extreme-environment-performance' } },
   { tag:'torso-entry',  label:'Torso & Entry Systems',     color:'cyan',
     description:'Front vs rear-entry architecture. Soviets pioneered rear-entry from KRECHET (1967) through Orlan. US adopted modular HUT from Shuttle EMU. Rear-entry enables solo donning — critical for planetary surface ops.' },
   { tag:'mobility',     label:'Mobility Joints',           color:'purple',
@@ -111,6 +112,17 @@ const SUB_DEFS = [
   { tag:'thermal',      label:'Thermal & Materials',       color:'green',
     description:'LCG became mandatory post-Apollo as EVA duration increased. Dust, cold shadow, and hot-sun regimes simultaneously present at lunar south pole. Modular outer layers and self-cleaning concepts needed.' },
 ];
+
+// ── Contextual links to Metakosmos (publisher) ──────────────────
+const MK = 'https://www.metakosmos.co';
+const MK_SUIT_LINK = {
+  EVA:  { lead: 'How EVA crews are monitored today, and where the gaps are:', label: 'Astronaut EVA monitoring', href: `${MK}/space/astronaut-eva` },
+  IEVA: { lead: 'How EVA crews are monitored today, and where the gaps are:', label: 'Astronaut EVA monitoring', href: `${MK}/space/astronaut-eva` },
+  IVA:  { lead: 'How launch and re-entry suits are monitored:', label: 'IVA and launch-entry operations', href: `${MK}/space/launch-entry-iva` },
+};
+const MK_FAILURE_LINK = {
+  'FAIL-007': { lead: 'What continuous suit telemetry would have shown:', label: 'Kernel360', href: `${MK}/products/kernel360` },
+};
 
 // ── Routes ───────────────────────────────────────────────────────
 
@@ -268,6 +280,7 @@ app.get('/suits/:slug', (req, res) => {
     related,
     suitFailures,
     referencedIn: articles.filter(a => a.relatedSuits.includes(suit.slug)),
+    mkLink: MK_SUIT_LINK[suit.category],
     jsonLd: jsonLdTag({
       '@context': 'https://schema.org',
       '@graph': [
@@ -303,7 +316,8 @@ app.get('/failures', (req, res) => {
   if (severity !== 'all') filtered = filtered.filter(f => f.severity === severity);
   const enrichedFailures = filtered.map(f => ({
     ...f,
-    referencedIn: articles.filter(a => (a.relatedFailures || []).includes(f.id))
+    referencedIn: articles.filter(a => (a.relatedFailures || []).includes(f.id)),
+    mkLink: MK_FAILURE_LINK[f.id]
   }));
   res.render('pages/failures', {
     title: 'Failure Cases — The Spacesuits',
