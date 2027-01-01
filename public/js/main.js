@@ -46,7 +46,7 @@ document.querySelectorAll('.share-copy').forEach(btn => {
 });
 
 // Database filters
-const filterBtns = document.querySelectorAll('.filter-btn');
+const filterBtns = document.querySelectorAll('[data-filter-nation], [data-filter-category]');
 const cards = document.querySelectorAll('.db-card');
 let activeNation = 'all';
 let activeCategory = 'all';
@@ -86,3 +86,18 @@ filterBtns.forEach(btn => {
     applyFilters();
   });
 });
+
+// Failure severity filter
+const severityBtns = document.querySelectorAll('[data-filter-severity]');
+severityBtns.forEach(btn => btn.addEventListener('click', () => {
+  const want = btn.dataset.filterSeverity;
+  let shown = 0;
+  document.querySelectorAll('tr[data-severity]').forEach(row => {
+    const match = want === 'all' || row.dataset.severity === want;
+    row.style.display = match ? '' : 'none';
+    if (match) shown++;
+  });
+  severityBtns.forEach(b => b.classList.toggle('active', b === btn));
+  const count = document.getElementById('failCount');
+  if (count) count.textContent = shown;
+}));

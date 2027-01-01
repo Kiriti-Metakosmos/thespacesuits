@@ -138,9 +138,10 @@ module.exports = [
     "futureRelevance": "This is the suit Mercury IVA was directly based on — critical lineage entry",
     "color": "paper3",
     "slug": "navy-mark-iv",
+    updated: '2027-01-01',
     "meta": {
-      "title": "Navy Mark IV — Direct Mercury IVA Precursor 1959 | The Spacesuits",
-      "description": "B.F. Goodrich Navy Mark IV pressure suit, 1959. The direct architectural basis for the Mercury IVA spacesuit. Archive entry."
+      "title": "Navy Mark IV Pressure Suit: Origin of the Mercury Suit | The Spacesuits",
+      "description": "The B.F. Goodrich Navy Mark IV of 1959, the high-altitude pressure suit NASA turned into the Mercury spacesuit. Photo, design and engineering record."
     }
   },
   {
@@ -209,9 +210,10 @@ module.exports = [
     "futureRelevance": "Relevant to ultra-light commercial IVA design and crew rescue packaging",
     "color": "cyan",
     "slug": "mercury-iva",
+    updated: '2027-01-01',
     "meta": {
-      "title": "Mercury IVA Spacesuit — NASA 1961 | The Spacesuits",
-      "description": "Technical archive of the Mercury IVA spacesuit. 3.7 psi, 22 lb, vehicle-fed. First US manned spacesuit by B.F. Goodrich. Specs, failure modes and lessons."
+      "title": "Mercury Space Suit: Specs & Photo of NASA’s First Suit | The Spacesuits",
+      "description": "NASA’s first space suit, built by B.F. Goodrich: 22 lb, 3.7 psi, oxygen fed by the capsule. Specs, photo, known limitations and what Gemini changed."
     },
     "subsystemTags": [
       "life-support",
@@ -248,9 +250,10 @@ module.exports = [
     "futureRelevance": "Gagarin's suit. SK-2 adapted for Tereshkova — gender-inclusive sizing must be day-one, not an afterthought",
     "color": "gold",
     "slug": "sk-1",
+    updated: '2027-01-01',
     "meta": {
-      "title": "SK-1 Soviet Spacesuit — Gagarin's Vostok 1961 | The Spacesuits",
-      "description": "Gagarin's spacesuit. SK-1 and SK-2 Vostok IVA rescue suits by Zvezda. 300 hPa. Technical archive including Tereshkova's SK-2 female adaptation and lessons."
+      "title": "SK-1 Spacesuit: What Yuri Gagarin Wore on Vostok 1 | The Spacesuits",
+      "description": "Inside the SK-1, the Zvezda suit Yuri Gagarin wore in 1961 as the first human in space. Specs, photo, and the SK-2 version made for Valentina Tereshkova."
     },
     "subsystemTags": [
       "life-support",
@@ -467,9 +470,10 @@ module.exports = [
     "futureRelevance": "Definitive negative lesson in integrated EVA human factors — still cited in modern EVA planning",
     "color": "gold",
     "slug": "gemini-g4c",
+    updated: '2027-01-01',
     "meta": {
-      "title": "Gemini G4C Spacesuit — America's First EVA 1965 | The Spacesuits",
-      "description": "The suit Ed White wore on America's first spacewalk. 3.7 psi, 41.75 lb system mass, VCM umbilical. Failure analysis, EVA productivity lessons, technical data."
+      "title": "Gemini G4C Spacesuit: Ed White’s First US Spacewalk | The Spacesuits",
+      "description": "The suit Ed White wore for America’s first spacewalk in 1965: 3.7 psi, 41.75 lb with chest pack, oxygen by umbilical. Specs, photo and what went wrong."
     },
     "subsystemTags": [
       "gloves",
@@ -726,9 +730,10 @@ module.exports = [
     "futureRelevance": "Direct benchmark for lunar-surface productivity — Artemis programs reference this extensively",
     "color": "white",
     "slug": "apollo-a7l",
+    updated: '2027-01-01',
     "meta": {
-      "title": "Apollo A7L Spacesuit — Moon Landing 1969 | The Spacesuits",
-      "description": "Neil Armstrong and Buzz Aldrin's lunar suit. 201 lb with PLSS-6, 6-hour EVA, 3.7 psi. Technical specs, subsystem breakdown, lessons from the Moon program."
+      "title": "Apollo A7L Space Suit: Specs, Weight & Design | The Spacesuits",
+      "description": "The suit Armstrong and Aldrin wore on the Moon: 201 lb with life-support backpack, 3.7 psi, 6-hour moonwalks. Full specs, design breakdown and known flaws."
     },
     "subsystemTags": [
       "life-support",
@@ -767,9 +772,10 @@ module.exports = [
     "futureRelevance": "Strong analog for planetary EVA with surface transportation — directly relevant to Artemis rover plans",
     "color": "white",
     "slug": "apollo-a7lb",
+    updated: '2027-01-01',
     "meta": {
-      "title": "Apollo A7LB Spacesuit — Extended Lunar EVA | The Spacesuits",
-      "description": "The upgraded lunar suit for Apollo 15-17 J-missions. 212 lb with PLSS-7, 7-hour EVA, lunar rover compatible. Extended traverse and exploration analysis."
+      "title": "Apollo A7LB Space Suit: Specs & A7L Differences | The Spacesuits",
+      "description": "The upgraded Moon suit of Apollo 15–17: 212 lb with PLSS-7, 7-hour moonwalks and better mobility for the lunar rover. Specs and what changed from the A7L."
     },
     "subsystemTags": [
       "life-support",
@@ -808,9 +814,10 @@ module.exports = [
     "futureRelevance": "Orlan EVA family and modern suitport concepts trace directly back to KRECHET's rear-entry DNA",
     "color": "gold",
     "slug": "krechet",
+    updated: '2027-01-01',
     "meta": {
-      "title": "KRECHET — Soviet Lunar Spacesuit Never Flown | The Spacesuits",
-      "description": "The Soviet answer to Apollo's A7L. KRECHET rear-entry lunar EVA suit. 400 hPa, L-3 program. How the cancelled Moon program shaped modern EVA architecture."
+      "title": "Krechet: The Soviet Moon Suit That Never Flew | The Spacesuits",
+      "description": "Krechet was the Soviet answer to Apollo’s A7L: a rear-entry lunar suit a cosmonaut could put on alone. Specs, why it was cancelled and how it led to Orlan."
     },
     "subsystemTags": [
       "torso-entry",
@@ -1200,9 +1207,10 @@ module.exports = [
     "futureRelevance": "First fully commercial crew suit in operational service; establishes design language and manufacturing approach for the broader commercial spaceflight industry including future SpaceX EVA and Starship suits",
     "color": "cyan",
     "slug": "spacex-iva",
+    updated: '2027-01-01',
     "meta": {
-      "title": "SpaceX IVA Spacesuit — Crew Dragon 2020 | The Spacesuits",
-      "description": "SpaceX's in-house IVA spacesuit for Crew Dragon. Designed by Jose Fernandez since 2017. Single-umbilical architecture, 3D-printed helmet. Technical archive."
+      "title": "SpaceX IVA Suit: How the Crew Dragon Suit Works | The Spacesuits",
+      "description": "The white suit astronauts wear in Crew Dragon: custom-fitted, 3D-printed helmet, a single umbilical to the vehicle. Specs, design and limits."
     },
     "subsystemTags": [
       "life-support"
@@ -1313,17 +1321,18 @@ module.exports = [
     "lssPrimary": "Commercial lunar PLSS",
     "lssBackup": "Commercial reserve",
     "evaDurationHr": null,
-    "missionUse": "Artemis III lunar south pole EVA",
+    "missionUse": "Artemis lunar surface EVA (first landing planned on Artemis IV, 2028) and ISS spacewalks. Artemis III, now an Earth-orbit test flight, is planned for 2027",
     "entryDonning": "Improved sizing range, lower-body mobility, modern manufacturing methods",
     "keySubsystem": "Full anthropometric coverage; dust tolerance; maintainability as first-class design requirement",
-    "limitations": "Still in qualification; lunar dust, thermal extremes and south-pole terrain remain unproven in service",
+    "limitations": "Not yet certified: critical design review closed November 2026, with qualification testing still ahead. NASA OIG warned in April 2026 that demonstrations could slip to 2031 if testing follows historical averages; lunar dust, thermal extremes and south-pole terrain remain unproven in service",
     "programLesson": "Modern lunar design explicitly built around mobility, fit range and maintainability lessons from legacy systems",
     "futureRelevance": "Closest current path to operational lunar surface suit — direct embodiment of 60 years of failure lessons",
     "color": "purple",
     "slug": "axemu",
+    updated: '2027-01-01',
     "meta": {
-      "title": "AxEMU — Axiom Space Artemis Lunar Suit | The Spacesuits",
-      "description": "Axiom Space's commercial lunar EVA suit for Artemis III. Full anthropometric coverage and dust tolerance. Qualification status and technical analysis."
+      "title": "AxEMU: Axiom’s Artemis Moon Suit, Status & Design | The Spacesuits",
+      "description": "Axiom Space’s AxEMU is NASA’s next Moon suit. Design review closed in November 2026; first lunar landing planned on Artemis IV in 2028. Design, status and risks."
     },
     "subsystemTags": [
       "life-support",
@@ -1363,9 +1372,10 @@ module.exports = [
     "futureRelevance": "Third nation pursuing crewed lunar surface capability. Wangyu + Tansuo rover is the first non-US/Soviet lunar surface system stack since Apollo",
     "color": "purple",
     "slug": "wangyu",
+    updated: '2027-01-01',
     "meta": {
-      "title": "Wangyu — China's Lunar Spacesuit 2024 | The Spacesuits",
-      "description": "China's Wangyu lunar EVA suit unveiled 2024. Target: crewed lunar landing before 2030. Technical analysis and dust/thermal architecture."
+      "title": "Wangyu: China’s Lunar Space Suit Explained | The Spacesuits",
+      "description": "Wangyu is the suit China plans to wear on the Moon before 2030. Unveiled in 2024: what is known about its design, dust and heat protection, and what is not."
     },
     "subsystemTags": [
       "thermal",
@@ -1479,9 +1489,10 @@ module.exports = [
     "futureRelevance": "The first operational EVA suit with closed-loop automatic thermal control — the direction every next-generation suit is taking for crew-state-aware life support",
     "color": "cyan",
     "slug": "orlan-mks",
+    updated: '2027-01-01',
     "meta": {
-      "title": "Orlan-MKS EVA Spacesuit — Automated ISS Suit | The Spacesuits",
-      "description": "Orlan-MKS, Russia's current ISS EVA suit since 2017: automatic thermal control, a suit management computer and a polyurethane shell. Engineering record."
+      "title": "Orlan-MKS: Russia’s Current Spacewalk Suit | The Spacesuits",
+      "description": "The suit cosmonauts wear outside the ISS since 2017. Rear entry, automatic thermal control and a polyurethane shell: how Orlan-MKS works and what it replaced."
     },
     "subsystemTags": [
       "life-support",
@@ -1519,9 +1530,10 @@ module.exports = [
     "futureRelevance": "SpaceX presents the suit as the first step toward EVA suits produced at scale for Moon and Mars missions",
     "color": "cyan",
     "slug": "spacex-eva",
+    updated: '2027-01-01',
     "meta": {
-      "title": "SpaceX EVA Suit — Polaris Dawn First Commercial Spacewalk | The Spacesuits",
-      "description": "The SpaceX EVA suit worn on Polaris Dawn for the first commercial spacewalk in September 2024. Evolved from the Dragon IVA suit. Engineering record."
+      "title": "SpaceX EVA Suit: Specs From the Polaris Dawn Spacewalk | The Spacesuits",
+      "description": "The suit from the first commercial spacewalk, on Polaris Dawn in September 2024. How SpaceX turned its Dragon IVA suit into an EVA suit, and what it still lacks."
     },
     "subsystemTags": [
       "helmet",

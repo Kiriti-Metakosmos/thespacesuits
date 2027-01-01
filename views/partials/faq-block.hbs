@@ -1,0 +1,12 @@
+{{#if faqs.length}}
+<section class="section" style="border-top:1px solid var(--border)">
+  <div class="eyebrow">// Reference</div>
+  <h2 class="sh">Frequently Asked Questions</h2>
+  <div class="guide">
+    {{#each faqs}}
+    <h3 class="guide-q">{{q}}</h3>
+    <p>{{{a}}}</p>
+    {{/each}}
+  </div>
+</section>
+{{/if}}

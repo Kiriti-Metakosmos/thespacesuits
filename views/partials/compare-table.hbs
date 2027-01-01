@@ -1,0 +1,12 @@
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="{{or caption 'Spacesuit comparison'}}">
+<table class="cmp-table">
+  <caption>{{or caption 'Spacesuit comparison'}}</caption>
+  <thead><tr><th scope="col">Suit</th><th scope="col">First use</th><th scope="col">Maker</th><th scope="col">Pressure</th><th scope="col">Mass on Earth</th><th scope="col">EVA time</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {{#each rows}}
+    <tr><th scope="row"><a href="/suits/{{slug}}">{{name}}</a></th><td>{{or firstUse '—'}}</td><td>{{manufacturer}}</td><td>{{pressureBoth this}}</td><td>{{massBoth this}}</td><td>{{#if evaDurationHr}}{{evaDurationHr}} h{{else}}—{{/if}}</td><td>{{status}}</td></tr>
+  {{/each}}
+  </tbody>
+</table>
+</div>
+<p class="cmp-note">“—” means no figure is published in the sources used, or it does not apply.</p>

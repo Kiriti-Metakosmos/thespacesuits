@@ -1,6 +1,30 @@
 'use strict';
 module.exports = [
   {
+    slug: 'how-much-does-a-spacesuit-weigh',
+    title: 'How Much Does a Spacesuit Weigh?',
+    dek: 'Spacesuit weight runs from 22 lb for Mercury to 309 lb for the NASA suit on the ISS. Every documented suit compared, in pounds and kilograms, and on the Moon.',
+    publishDate: '2027-01-01',
+    lastModified: '2027-01-01',
+    author: 'Metakosmos Group',
+    relatedSuits: ['mercury-iva', 'apollo-a7l', 'apollo-a7lb', 'enhanced-emu'],
+    relatedFailures: [],
+    showWeightTable: true,
+    body: `
+<p class="edit-body">The spacesuit NASA astronauts wear on spacewalks outside the ISS, the <a href="/suits/enhanced-emu">Enhanced EMU</a>, weighs about 309 lb (140 kg) on Earth with its life-support backpack. The <a href="/suits/apollo-a7l">Apollo A7L</a> worn for the first Moon landing weighed about 201 lb (91 kg). A suit worn only inside the spacecraft is far lighter: the <a href="/suits/mercury-iva">Mercury suit</a> was 22 lb (10 kg).</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">Most of the weight is the backpack</h2>
+<p class="edit-body">The A7L pressure garment was 76 lb. The other 125 lb was the portable life-support system and related equipment: oxygen, cooling water, power, radio and carbon dioxide removal. The EMU splits the same way, with 122 lb of suit in a 309 lb system. Suits that take oxygen and cooling from the vehicle avoid that load.</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">What a spacesuit weighs on the Moon and in orbit</h2>
+<p class="edit-body">Lunar gravity is about one sixth of Earth’s, so the 212 lb <a href="/suits/apollo-a7lb">A7LB</a> used on Apollo 15 to 17 weighed about 35 lb on the surface. In orbit a suit has no apparent weight, but its mass is unchanged. An astronaut still has to start, stop and turn all of it, which is one reason spacewalks are tiring.</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">Why newer suits are not lighter</h2>
+<p class="edit-body">Later suits traded mass for longer spacewalks, more safety equipment and easier maintenance. The Shuttle EMU was 254 lb as a system; the enhanced version used on the ISS is 309 lb. Mass can also end a programme: this archive records <a href="/suits/xemu">xEMU</a>, NASA’s in-house Artemis suit, as cancelled in 2022 after a mass overrun.</p>
+<h2 class="sh" style="font-size:1.6rem;margin:2rem 0 1rem">Spacesuit weight comparison</h2>
+`,
+    bodyAfter: `
+<p class="edit-body" style="margin-top:1.5rem">Figures include life support where the source gives a system mass. Other sources quote slightly different totals for the same suit, because the count depends on which tools, consumables and safety units are included. Sources: Thomas &amp; McMann, <em>U.S. Spacesuits</em>; Abramov &amp; Skoog, <em>Russian Spacesuits</em>. See <a href="/about#sources">all sources</a>.</p>
+`
+  },
+  {
     slug: 'how-much-does-a-spacesuit-cost',
     title: 'How Much Does a Spacesuit Cost?',
     dek: 'What NASA has spent developing, sustaining and now renting spacesuits, from the OIG audit record: $200 million in R&D and up to $3.1 billion in contracts.',

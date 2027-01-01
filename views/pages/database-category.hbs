@@ -1,13 +1,19 @@
 <div class="page-header">
   <div class="page-header-inner">
-    <div class="eyebrow">// Suit Database → {{categoryLabel}} Suits</div>
-    <h1 class="sh">{{categoryLabel}} Suits</h1>
-    <p class="ss">{{categoryDesc}}</p>
-    <p class="ss">{{totalCount}} suits documented · <a href="/database" style="color:var(--cyan)">Browse full database →</a></p>
+    <div class="eyebrow">// <a href="/database" class="side-lnk">Suit Database</a> → {{categoryLabel}}</div>
+    <h1 class="sh">{{heading}}</h1>
+    <p class="ss lead">{{categoryDesc}}</p>
   </div>
 </div>
-<div class="section">
+<section class="section">
+  <h2 class="sh">{{categoryLabel}} suits compared</h2>
+  {{> compare-table rows=suits caption=tableCaption}}
+</section>
+<section class="section" style="border-top:1px solid var(--border)">
+  <h2 class="sh">Engineering records</h2>
+  <p class="ss">{{totalCount}} suits documented · <a href="/database" style="color:var(--cyan)">Browse full database →</a></p>
   <div class="db-grid">
     {{#each suits}}{{> suit-card}}{{/each}}
   </div>
-</div>
+</section>
+{{> faq-block}}

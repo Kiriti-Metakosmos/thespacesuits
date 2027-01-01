@@ -1,10 +1,17 @@
 <div class="page-header"><div class="page-header-inner">
   <div class="eyebrow">// Program Archive</div>
-  <h1 class="sh">{{nationLabel nation}} Program</h1>
-  <p class="ss">{{programSuits.length}} documented variants · <a href="/database" style="color:var(--cyan)">View all nations →</a></p>
+  <h1 class="sh">{{heading}}</h1>
+  <p class="ss lead">{{intro}}</p>
 </div></div>
 <section class="section">
+  <h2 class="sh">Flown and planned suits compared</h2>
+  {{> compare-table rows=programCompare caption=tableCaption}}
+</section>
+<section class="section" style="border-top:1px solid var(--border)">
+  <h2 class="sh">Engineering records</h2>
+  <p class="ss">{{programSuits.length}} documented variants · <a href="/database" style="color:var(--cyan)">View all nations →</a></p>
   <div class="db-grid">
     {{#each programSuits}}{{> suit-card}}{{/each}}
   </div>
 </section>
+{{> faq-block}}

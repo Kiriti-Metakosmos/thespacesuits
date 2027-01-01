@@ -293,3 +293,24 @@ a{color:inherit}
   .failure-table{font-size:.75rem}
   .failure-table th:nth-child(3),.failure-table td:nth-child(3){display:none}
 }
+
+/* ── GUIDE COPY, COMPARISON TABLES ── */
+.ss.lead{max-width:760px;font-size:1rem;color:var(--paper2)}
+.guide{max-width:780px;margin-top:1.5rem}
+.guide p{color:var(--paper2);font-size:.97rem;line-height:1.8;margin-bottom:1.5rem}
+.guide a,.cmp-table a,.edit-body a{color:var(--cyan)}
+.guide-q{font-size:1.1rem;font-weight:600;line-height:1.4;margin:0 0 .4rem}
+.cmp-wrap{overflow-x:auto;margin-top:1.5rem;border:1px solid var(--border)}
+.cmp-table{width:100%;min-width:860px;border-collapse:collapse;font-size:.84rem}
+.cmp-table caption{text-align:left;padding:.8rem 1rem;color:var(--paper2);font-size:.84rem}
+.cmp-table th,.cmp-table td{text-align:left;padding:.75rem 1rem;border-top:1px solid var(--border);vertical-align:top}
+.cmp-table thead th{font-weight:600;color:var(--paper2);background:var(--ink3);white-space:nowrap}
+.cmp-table td{color:var(--paper2)}
+.cmp-note{font-size:.8rem;color:var(--paper2);margin-top:.75rem}
+.hero-h1--long{font-size:clamp(4rem,7.6vw,9.5rem)}
+.editorial-main{min-width:0}
+.fail-wrap{overflow-x:auto}
+@media(max-width:600px){.hero-h1--long{font-size:clamp(3.4rem,19vw,5.5rem)}}
+.hero-left{min-width:0}
+.cmp-table--narrow{min-width:560px}
+@media(max-width:600px){.hero-h1--long{font-size:clamp(3rem,17vw,5rem)}}

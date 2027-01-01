@@ -1,21 +1,21 @@
 <div class="page-header">
   <div class="page-header-inner">
     <div class="eyebrow">// Failure Modes & Lessons Learned</div>
-    <h1 class="sh">What Actually Broke</h1>
-    <p class="ss">{{totalCount}} cases documented · No euphemisms · Sourced from NASA, OIG, and Soviet archives</p>
+    <h1 class="sh">Spacesuit Failures</h1>
+    <p class="ss"><span id="failCount">{{totalCount}}</span> cases documented · Sourced from NASA, OIG, and Soviet archives</p>
     <div class="filter-bar">
       <div class="filter-group">
         <span class="filter-label">Severity:</span>
-        <a href="/failures" class="filter-btn {{#if (eq severity 'all')}}active{{/if}}">All</a>
-        <a href="/failures?severity=Critical" class="filter-btn {{#if (eq severity 'Critical')}}active red{{/if}}">Critical</a>
-        <a href="/failures?severity=High" class="filter-btn {{#if (eq severity 'High')}}active gold{{/if}}">High</a>
-        <a href="/failures?severity=Medium" class="filter-btn {{#if (eq severity 'Medium')}}active{{/if}}">Medium</a>
+        <button type="button" class="filter-btn active" data-filter-severity="all">All</button>
+        <button type="button" class="filter-btn" data-filter-severity="Critical">Critical</button>
+        <button type="button" class="filter-btn" data-filter-severity="High">High</button>
+        <button type="button" class="filter-btn" data-filter-severity="Medium">Medium</button>
       </div>
     </div>
   </div>
 </div>
 <div class="section">
-  <table class="failure-table">
+  <div class="fail-wrap"><table class="failure-table">
     <thead>
       <tr>
         <th>Program / Variant</th>
@@ -27,7 +27,7 @@
     </thead>
     <tbody>
       {{#each failures}}
-      <tr>
+      <tr data-severity="{{severity}}">
         <td><strong>{{program}}</strong><div class="mono" style="font-size:.65rem;color:var(--paper3);margin-top:.25rem">{{id}}</div></td>
         <td style="color:var(--paper3)">{{subsystem}}</td>
         <td class="mono" style="font-size:.7rem;color:var(--paper3);white-space:nowrap">{{year}}</td>
@@ -41,5 +41,5 @@
       </tr>
       {{/each}}
     </tbody>
-  </table>
+  </table></div>
 </div>

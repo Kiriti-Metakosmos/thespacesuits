@@ -10,6 +10,7 @@ const STATIC_ROUTES = require('./config/routes');
 const suits = require('./data/suits');
 const failures = require('./data/failures');
 const articles = require('./data/articles');
+const faqs = require('./data/faqs');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,6 +44,16 @@ app.engine('hbs', engine({
       if (suit.massLb) return `${suit.massLb} lb`;
       return 'TBD';
     },
+    // Both unit systems, derived from whichever one the source gives (1 psi = 6.895 kPa, 1 hPa = 0.1 kPa)
+    pressureBoth: (suit) => {
+      const kpa = suit.pressureKpa || (suit.pressureHpa ? suit.pressureHpa / 10 : null);
+      if (!kpa && !suit.pressurePsi) return '—';
+      return `${suit.pressurePsi || (kpa / 6.895).toFixed(1)} psi (${Math.round(kpa || suit.pressurePsi * 6.895)} kPa)`;
+    },
+    massBoth: (suit) => {
+      const lb = suit.systemMassLb || suit.massLb;
+      return lb ? `${lb} lb (${Math.round(lb * 0.4536)} kg)` : '—';
+    },
     formatEVA: (hr) => hr ? `${hr} hours` : 'N/A',
     nationLabel: (n) => ({ us: 'United States', soviet: 'Soviet / Russia', china: 'China / CMSA', esa: 'Europe / ESA' }[n] || n),
     nationColor: (n) => ({ us: 'cyan', soviet: 'gold', china: 'gold', esa: 'purple' }[n] || 'paper'),
@@ -68,8 +79,8 @@ const defaultMeta = {
   siteName: 'The Spacesuits',
   siteUrl,
   twitterHandle: '@thespacesuits',
-  defaultTitle: 'The Spacesuits — Engineering Archive',
-  defaultDescription: `Definitive engineering archive of US, Soviet, Russian, Chinese and European spacesuit programs. ${suits.length} variants, 70 years of history, real failure cases and technical analysis.`,
+  defaultTitle: `Spacesuits: Specs, History & Failures of ${suits.length} Space Suits`,
+  defaultDescription: `Compare ${suits.length} space suits from NASA, Russia, China, Europe and SpaceX: pressure, weight, life support and what went wrong. Engineering records from 1956 to Artemis.`,
   defaultImage: `${siteUrl}/images/og-default.jpg`
 };
 
@@ -87,6 +98,15 @@ const orgNode = {
     'https://www.youtube.com/@metakosmos'
   ]
 };
+const faqNode = (list) => ({
+  '@type': 'FAQPage',
+  mainEntity: list.map(f => ({
+    '@type': 'Question', name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') }
+  }))
+});
+const faqLd = (list) => jsonLdTag({ '@context': 'https://schema.org', ...faqNode(list) });
+const bySortYear = (a, b) => (a.sortYear - b.sortYear) || a.variantId.localeCompare(b.variantId);
 const breadcrumbLd = (canonical, label) => jsonLdTag({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -168,11 +188,11 @@ app.get('/', (req, res) => {
 app.get('/database', (req, res) => {
   const filtered = suits.slice().sort((a, b) => (a.sortYear - b.sortYear) || a.variantId.localeCompare(b.variantId));
   res.render('pages/database', {
-    title: 'Suit Database — The Spacesuits',
+    title: `Spacesuit Database: ${suits.length} Suits With Specs & Photos | The Spacesuits`,
     meta: {
       ...defaultMeta,
       pageTitle: 'Suit Database',
-      pageDescription: `Complete spacesuit variant database. ${suits.length} suits across US, Soviet, Russian, Chinese and European programs. Filter by nation, category and era.`,
+      pageDescription: `Every space suit in one place: ${suits.length} US, Soviet, Russian, Chinese and European designs. Filter by nation or type and compare pressure, mass and life support.`,
       canonical: `${siteUrl}/database`
     },
     suits: filtered,
@@ -197,15 +217,18 @@ app.get('/database/iva', (req, res) => {
   const ivaSuits = suits.filter(s => s.category === 'IVA')
     .sort((a, b) => (a.sortYear - b.sortYear) || a.variantId.localeCompare(b.variantId));
   res.render('pages/database-category', {
-    title: 'IVA Spacesuit Database — The Spacesuits',
+    title: 'IVA Suits: What They Are & Every One Compared | The Spacesuits',
     meta: {
       ...defaultMeta,
-      pageTitle: 'IVA Suits',
-      pageDescription: `Intravehicular activity spacesuit database. ${ivaSuits.length} IVA pressure garments from Mercury through Sokol-KV-2 — suits worn inside spacecraft for launch, re-entry and emergency protection.`,
+      pageTitle: 'IVA Suits: What They Are & Every One Compared',
+      pageDescription: `IVA suits are worn inside the spacecraft for launch and re-entry. Compare ${ivaSuits.length}, from Gagarin’s SK-1 to SpaceX and Orion, and see how they differ from EVA suits.`,
       canonical: `${siteUrl}/database/iva`
     },
     categoryLabel: 'IVA',
-    categoryDesc: 'Intravehicular activity suits — worn inside spacecraft for launch, re-entry and emergency pressure protection. Not rated for open-space EVA.',
+    heading: 'IVA Spacesuits',
+    tableCaption: 'IVA spacesuits by first use',
+    faqs: faqs.iva,
+    categoryDesc: 'An IVA (intravehicular activity) suit is the pressure suit astronauts wear inside a spacecraft for launch, docking and re-entry. It is a safety system: if the cabin loses pressure, the suit keeps the crew alive. IVA suits are lighter than EVA suits, draw life support from the vehicle and are not built for spacewalks.',
     suits: ivaSuits,
     totalCount: ivaSuits.length,
     jsonLd: jsonLdTag({
@@ -216,24 +239,28 @@ app.get('/database/iva', (req, res) => {
         { '@type': 'ListItem', position: 2, name: 'Suit Database', item: `${siteUrl}/database` },
         { '@type': 'ListItem', position: 3, name: 'IVA Suits', item: `${siteUrl}/database/iva` }
       ]
-    })
+    }) + faqLd(faqs.iva)
   });
 });
 
 // DATABASE — EVA suits
 app.get('/database/eva', (req, res) => {
-  const evaSuits = suits.filter(s => s.category === 'EVA')
+  // IEVA suits (Gemini, Apollo) were worn outside the vehicle, so they belong here too
+  const evaSuits = suits.filter(s => ['EVA', 'IEVA'].includes(s.category))
     .sort((a, b) => (a.sortYear - b.sortYear) || a.variantId.localeCompare(b.variantId));
   res.render('pages/database-category', {
-    title: 'EVA Spacesuit Database — The Spacesuits',
+    title: 'EVA Suits: Every Spacewalk Suit Compared | The Spacesuits',
     meta: {
       ...defaultMeta,
-      pageTitle: 'EVA Suits',
-      pageDescription: `Extravehicular activity spacesuit database. ${evaSuits.length} EVA suits from BERKUT through AxEMU — pressure garments designed for open-space operations and planetary surface work.`,
+      pageTitle: 'EVA Suits: Every Spacewalk Suit Compared',
+      pageDescription: `What an EVA suit is, and how ${evaSuits.length} of them compare on pressure, weight and spacewalk time: Berkut, Apollo, the NASA EMU, Orlan, Feitian, SpaceX and AxEMU.`,
       canonical: `${siteUrl}/database/eva`
     },
     categoryLabel: 'EVA',
-    categoryDesc: 'Extravehicular activity suits — pressure garments rated for open-space operations and planetary surface work. Higher performance, life support and mobility requirements than IVA.',
+    heading: 'EVA Spacesuits',
+    tableCaption: 'EVA and dual-role (IEVA) spacesuits by year of development',
+    faqs: faqs.eva,
+    categoryDesc: 'An EVA (extravehicular activity) suit is the spacesuit astronauts wear outside the spacecraft, on spacewalks and on the Moon. It is close to a one-person spacecraft: it holds pressure, supplies oxygen, removes heat and carbon dioxide, and protects against temperature extremes and micrometeoroids.',
     suits: evaSuits,
     totalCount: evaSuits.length,
     jsonLd: jsonLdTag({
@@ -244,7 +271,7 @@ app.get('/database/eva', (req, res) => {
         { '@type': 'ListItem', position: 2, name: 'Suit Database', item: `${siteUrl}/database` },
         { '@type': 'ListItem', position: 3, name: 'EVA Suits', item: `${siteUrl}/database/eva` }
       ]
-    })
+    }) + faqLd(faqs.eva)
   });
 });
 
@@ -252,7 +279,14 @@ app.get('/database/eva', (req, res) => {
 app.get('/suits/:slug', (req, res) => {
   const suit = suits.find(s => s.slug === req.params.slug);
   if (!suit) return res.status(404).render('pages/404', { title: '404 — The Spacesuits', meta: defaultMeta });
-  const related = suits.filter(s => s.id !== suit.id && s.nation === suit.nation).slice(0, 3);
+  // Nearest suits first: same nation and same flown/prototype group, then closest in time.
+  // (Taking the first three of each nation sent every US page's links to the same prototypes.)
+  const distance = (s) => Math.abs(s.sortYear - suit.sortYear)
+    + (s.nation === suit.nation ? 0 : 40)
+    + (Boolean(s.isPrototype) === Boolean(suit.isPrototype) ? 0 : 40)
+    + (s.category === suit.category ? 0 : 5);
+  const related = suits.filter(s => s.id !== suit.id)
+    .sort((a, b) => distance(a) - distance(b) || bySortYear(a, b)).slice(0, 3);
   const suitFailures = failures.filter(f => {
     // Program name substring match (existing)
     if (f.program.toLowerCase().includes(suit.program.toLowerCase())) return true;
@@ -320,11 +354,11 @@ app.get('/failures', (req, res) => {
     mkLink: MK_FAILURE_LINK[f.id]
   }));
   res.render('pages/failures', {
-    title: 'Failure Cases — The Spacesuits',
+    title: 'Spacesuit Failures: What Went Wrong & Why | The Spacesuits',
     meta: {
       ...defaultMeta,
-      pageTitle: 'Failure Cases',
-      pageDescription: `Documented spacesuit failures, near-misses and engineering lessons. EVA-23, xEMU mass overrun, pure oxygen fire. ${failures.length} cases on record.`,
+      pageTitle: 'Spacesuit Failures: What Went Wrong & Why',
+      pageDescription: `${failures.length} documented spacesuit failures and near-misses: water in Luca Parmitano’s helmet, Leonov’s ballooning suit, glove injuries. Cause, severity and lesson for each.`,
       canonical: `${siteUrl}/failures`
     },
     failures: enrichedFailures,
@@ -340,11 +374,11 @@ app.get('/timeline', (req, res) => {
   const byNation = (n) => nonProto.filter(s => s.nation === n)
     .sort((a, b) => (a.sortYear - b.sortYear) || a.variantId.localeCompare(b.variantId));
   res.render('pages/timeline', {
-    title: 'Development Timeline — The Spacesuits',
+    title: 'Spacesuit Timeline: Evolution From 1961 to Artemis | The Spacesuits',
     meta: {
       ...defaultMeta,
-      pageTitle: 'Development Timeline',
-      pageDescription: '70 years of spacesuit development from 1931 Soviet pre-space era to Artemis AxEMU. US and Soviet programs in parallel chronology.',
+      pageTitle: 'Spacesuit Timeline: Evolution From 1961 to Artemis',
+      pageDescription: 'How space suits evolved, from Mercury and Vostok in 1961 to SpaceX and the Artemis AxEMU. US, Russian, Chinese and European suits side by side in date order.',
       canonical: `${siteUrl}/timeline`
     },
     usTimeline:     byNation('us'),
@@ -366,10 +400,10 @@ app.get('/subsystems', (req, res) => {
     };
   });
   res.render('pages/subsystems', {
-    title: 'Subsystem Analysis — The Spacesuits',
+    title: 'Parts of a Spacesuit: Gloves, Helmet, Life Support | The Spacesuits',
     meta: {
       ...defaultMeta,
-      pageTitle: 'Subsystem Analysis',
+      pageTitle: 'Parts of a Spacesuit: Gloves, Helmet, Life Support',
       pageDescription: `${SUB_DEFS.length} spacesuit subsystems traced across 70 years: gloves, helmets, life support, mobility joints, thermal, torso entry and more.`,
       canonical: `${siteUrl}/subsystems`
     },
@@ -426,19 +460,39 @@ app.get('/programs/:nation', (req, res) => {
   const nations = { us: 'United States', soviet: 'Soviet / Russian', china: 'China / CMSA', esa: 'Europe / ESA' };
   const nation = req.params.nation;
   if (!nations[nation]) return res.status(404).render('pages/404', { title: '404', meta: defaultMeta });
-  const programSuits = suits.filter(s => s.nation === nation).sort((a, b) => (a.sortYear - b.sortYear) || a.variantId.localeCompare(b.variantId));
+  const programSuits = suits.filter(s => s.nation === nation).sort(bySortYear);
+  const copy = {
+    us: { title: 'US Space Suits: Every Suit From Mercury to Artemis', heading: 'US Space Suits',
+      desc: 'Every American space suit compared: Mercury, Gemini, Apollo A7L, the Shuttle and ISS EMU, SpaceX, Starliner, Orion and AxEMU. Specs, photos and lessons.',
+      intro: 'American space suits began as adapted Navy and Air Force pressure suits. Mercury used one for emergencies only; Gemini took it outside; Apollo put a life-support backpack on it and walked on the Moon. The EMU has carried US spacewalks since the Shuttle era, and NASA is now buying its replacement as a commercial service.' },
+    soviet: { title: 'Soviet & Russian Space Suits: SK-1 to Orlan-MKS', heading: 'Soviet & Russian Space Suits',
+      desc: 'Every Soviet and Russian space suit compared, from Gagarin’s SK-1 and Leonov’s Berkut to the Krechet Moon suit, Sokol and Orlan. Specs, history and failures.',
+      intro: 'One company, Zvezda, has built the Soviet and Russian space suits recorded here. Its line runs from the SK-1 worn by Yuri Gagarin, through the Berkut used for the first spacewalk and the Krechet Moon suit that never flew, to the Sokol and Orlan suits cosmonauts still wear today.' },
+    china: { title: 'Chinese Space Suits: Feitian, Shenzhou & Wangyu', heading: 'Chinese Space Suits',
+      desc: 'China’s space suits compared: the Shenzhou launch suit, both Feitian spacewalk suits and the Wangyu lunar suit planned for a crewed landing before 2030.',
+      intro: 'China has fielded its own suits for launch and re-entry since 2003 and for spacewalks since 2008. The Feitian used outside the Tiangong station is now in its second generation, and the Wangyu suit is in development for a crewed Moon landing before 2030.' },
+    esa: { title: 'European Space Suits: EuroSuit & EVA Suit 2000', heading: 'European Space Suits',
+      desc: 'Europe’s two space suit projects: EVA Suit 2000, a 1990s spacewalk suit that never flew, and EuroSuit, the IVA prototype tested aboard the ISS in 2026.',
+      intro: 'Europe has never flown an operational space suit of its own. EVA Suit 2000, a joint project with Russia, ended at the prototype stage in the 1990s. EuroSuit, an intravehicular suit led by French partners, was tested aboard the ISS in 2026.' }
+  }[nation];
+  const programFaqs = faqs[nation] || [];
   res.render('pages/program', {
-    title: `${nations[nation]} Spacesuit Program — The Spacesuits`,
+    title: `${copy.title} | The Spacesuits`,
     meta: {
       ...defaultMeta,
-      pageTitle: `${nations[nation]} Spacesuit Program`,
-      pageDescription: `Complete archive of ${nations[nation]} spacesuit development. ${programSuits.length} variants documented.`,
+      pageTitle: copy.title,
+      pageDescription: copy.desc,
       canonical: `${siteUrl}/programs/${nation}`
     },
     nation,
     nationLabel: nations[nation],
+    heading: copy.heading,
+    intro: copy.intro,
+    tableCaption: `${copy.heading}, excluding research prototypes`,
     programSuits,
-    jsonLd: breadcrumbLd(`${siteUrl}/programs/${nation}`, `${nations[nation]} Spacesuit Program`)
+    programCompare: programSuits.filter(s => !s.isPrototype),
+    faqs: programFaqs,
+    jsonLd: breadcrumbLd(`${siteUrl}/programs/${nation}`, copy.heading) + (programFaqs.length ? faqLd(programFaqs) : '')
   });
 });
 
@@ -446,11 +500,11 @@ app.get('/programs/:nation', (req, res) => {
 app.get('/prototypes', (req, res) => {
   const prototypeSuits = suits.filter(s => s.isPrototype === true).sort((a, b) => (a.sortYear - b.sortYear) || a.variantId.localeCompare(b.variantId));
   res.render('pages/prototypes', {
-    title: 'Prototype & Experimental Suits — The Spacesuits',
+    title: 'Prototype Space Suits: Designs That Never Flew | The Spacesuits',
     meta: {
       ...defaultMeta,
-      pageTitle: 'Prototype & Experimental Suits',
-      pageDescription: `Pre-spaceflight research prototypes and experimental pressure suit programs. ${suits.filter(s => s.isPrototype).length} experimental variants from 1956–1974 documented.`,
+      pageTitle: 'Prototype Space Suits: Designs That Never Flew',
+      pageDescription: `${suits.filter(s => s.isPrototype).length} experimental space suits from 1956 to 1974, with photos: Navy Mark IV, Litton hard suits, Apollo competition entries and the NASA Ames AX-3.`,
       canonical: `${siteUrl}/prototypes`
     },
     suits: prototypeSuits,
@@ -462,15 +516,16 @@ app.get('/prototypes', (req, res) => {
 // MARKET
 app.get('/market', (req, res) => {
   res.render('pages/market', {
-    title: 'Spacesuit Market — Commercial & Government Programs 2024–2030 | The Spacesuits',
+    title: 'Spacesuit Market Size 2026: Forecasts, Contracts & Makers',
     meta: {
       ...defaultMeta,
-      pageTitle: 'Spacesuit Market',
-      pageDescription: 'Global spacesuit market landscape 2024–2030. Active programs from NASA, Axiom Space, SpaceX, Boeing, Roscosmos and CMSA. Procurement timelines, costs and commercial entrants.',
+      pageTitle: 'Spacesuit Market Size 2026: Forecasts, Contracts & Makers',
+      pageDescription: 'Spacesuit market estimates for 2026 run from $0.49B to $3.5B. Six forecasts compared for free, plus NASA’s $3.1B contracts and every active US and global supplier.',
       canonical: `${siteUrl}/market`
     },
     subsystemCount: SUB_DEFS.length,
-    jsonLd: breadcrumbLd(`${siteUrl}/market`, 'Spacesuit Market')
+    faqs: faqs.market,
+    jsonLd: breadcrumbLd(`${siteUrl}/market`, 'Spacesuit Market') + faqLd(faqs.market)
   });
 });
 
@@ -485,14 +540,15 @@ app.get('/about', (req, res) => {
       canonical: `${siteUrl}/about`
     },
     totalSuits: suits.length,
-    totalFailures: failures.length
+    totalFailures: failures.length,
+    totalNations: new Set(suits.map(s => s.nation)).size
   });
 });
 
 // ARTICLES INDEX
 app.get('/articles', (req, res) => {
   res.render('pages/articles', {
-    title: 'Articles — The Spacesuits',
+    title: 'Spacesuit Engineering Articles | The Spacesuits',
     meta: {
       ...defaultMeta,
       pageTitle: 'Articles',
@@ -521,6 +577,9 @@ app.get('/articles/:slug', (req, res) => {
     },
     relatedSuitObjects,
     relatedFailureObjects,
+    weightRows: article.showWeightTable
+      ? suits.filter(s => s.systemMassLb || s.massLb).sort(bySortYear)
+      : null,
     jsonLd: jsonLdTag({
       '@context': 'https://schema.org',
       '@graph': [
@@ -550,13 +609,11 @@ app.get('/articles/:slug', (req, res) => {
 // SITEMAP
 app.get('/sitemap.xml', (req, res) => {
   res.header('Content-Type', 'application/xml');
-  const today = new Date().toISOString().slice(0, 10);
-  const staticUrls = STATIC_ROUTES.map(r =>
-    `\n  <url><loc>${siteUrl}${r.url}</loc><lastmod>${today}</lastmod></url>`
-  ).join('');
-  const suitUrls = suits.map(s =>
-    `\n  <url><loc>${siteUrl}/suits/${s.slug}</loc><lastmod>${today}</lastmod></url>`
-  ).join('');
+  // lastmod only where a real content date is recorded. Stamping the build date on every
+  // URL teaches Google to ignore the field.
+  const entry = (loc, date) => `\n  <url><loc>${siteUrl}${loc}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+  const staticUrls = STATIC_ROUTES.map(r => entry(r.url, r.updated)).join('');
+  const suitUrls = suits.map(s => entry(`/suits/${s.slug}`, s.updated)).join('');
   res.send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticUrls}${suitUrls}
 </urlset>`);

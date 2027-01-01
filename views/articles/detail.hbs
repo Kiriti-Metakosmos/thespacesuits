@@ -9,6 +9,8 @@
   <div class="editorial" style="grid-template-columns:1fr;border:none;padding:0">
     <div class="editorial-main" style="border:none;padding:0;max-width:800px">
       {{{body}}}
+      {{#if weightRows}}{{> compare-table rows=weightRows caption="Spacesuits with a documented mass"}}{{/if}}
+      {{#if bodyAfter}}{{{bodyAfter}}}{{/if}}
     </div>
   </div>
 </section>
@@ -26,7 +28,7 @@
     <a href="/suits/{{slug}}" class="suit-card" style="text-decoration:none">
       <div class="sc-era mono">{{era}}</div>
       <div class="sc-name">{{name}}</div>
-      <div class="sc-meta">{{nation}} · {{type}}</div>
+      <div class="sc-meta">{{nationLabel nation}} · {{category}}</div>
     </a>
     {{/each}}
   </div>
