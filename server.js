@@ -130,7 +130,8 @@ const SUB_DEFS = [
   { tag:'mobility',     label:'Mobility Joints',           color:'purple',
     description:'Link-net restraint (IVA ideal, EVA insufficient) to hard-bearing modular joints. Soviet and US programs independently converged on convolute→hard-bearing progression. Partial-gravity mobility remains under-characterised.' },
   { tag:'thermal',      label:'Thermal & Materials',       color:'green',
-    description:'LCG became mandatory post-Apollo as EVA duration increased. Dust, cold shadow, and hot-sun regimes simultaneously present at lunar south pole. Modular outer layers and self-cleaning concepts needed.' },
+    description:'LCG became mandatory post-Apollo as EVA duration increased. Dust, cold shadow, and hot-sun regimes simultaneously present at lunar south pole. Modular outer layers and self-cleaning concepts needed.',
+    mkLink: { lead: 'The same heat-loss problem under pressure, at the bottom of the sea:', label: 'Saturation diving: how deep, how long, how dangerous', href: 'https://www.metakosmos.co/blog/saturation-diving-explained' } },
 ];
 
 // ── Contextual links to Metakosmos (publisher) ──────────────────
@@ -140,6 +141,13 @@ const MK_SUIT_LINK = {
   IEVA: { lead: 'How EVA crews are monitored today, and where the gaps are:', label: 'Astronaut EVA monitoring', href: `${MK}/space/astronaut-eva` },
   IVA:  { lead: 'How launch and re-entry suits are monitored:', label: 'IVA and launch-entry operations', href: `${MK}/space/launch-entry-iva` },
 };
+// Second contextual link: Metakosmos explainers that share the same physiology.
+const MK_GSUIT = { lead: 'Launch and entry load the body the way fighter manoeuvres do:', label: 'G-suit explained: how it works and how many Gs it adds', href: `${MK}/blog/g-suit-anti-g-suit-explained` };
+const MK_HALO  = { lead: 'Early pressure suits were built for the same thin air high-altitude jumpers face:', label: 'HALO vs HAHO: meaning, altitudes and key differences', href: `${MK}/blog/halo-vs-haho-military-free-fall-explained` };
+const mkSuitLink2 = (suit) =>
+  suit.category === 'IVA' ? MK_GSUIT
+  : (suit.category === 'Prototype' && /USAF|US Navy/.test(suit.agency || '')) ? MK_HALO
+  : undefined;
 const MK_FAILURE_LINK = {
   'FAIL-007': { lead: 'What continuous suit telemetry would have shown:', label: 'Kernel360', href: `${MK}/products/kernel360` },
 };
@@ -315,6 +323,7 @@ app.get('/suits/:slug', (req, res) => {
     suitFailures,
     referencedIn: articles.filter(a => a.relatedSuits.includes(suit.slug)),
     mkLink: MK_SUIT_LINK[suit.category],
+    mkLink2: mkSuitLink2(suit),
     jsonLd: jsonLdTag({
       '@context': 'https://schema.org',
       '@graph': [

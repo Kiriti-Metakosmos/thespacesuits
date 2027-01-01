@@ -86,6 +86,9 @@
       {{#if mkLink}}
       <p class="mk-link" style="font-size:.85rem;color:var(--paper2);margin:1.25rem 0 2rem">{{mkLink.lead}} <a href="{{mkLink.href}}" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">{{mkLink.label}} →</a></p>
       {{/if}}
+      {{#if mkLink2}}
+      <p class="mk-link" style="font-size:.85rem;color:var(--paper2);margin:-1rem 0 2rem">{{mkLink2.lead}} <a href="{{mkLink2.href}}" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">{{mkLink2.label}} →</a></p>
+      {{/if}}
 
       {{#if suitFailures.length}}
       <div class="detail-block">
